@@ -1,0 +1,42 @@
+version: '3'
+
+services:
+  # Cowrie: SSH/Telnet Honeypot
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: cowrie_sensor
+    restart: always
+    ports:
+      - "2222:2222" # SSH (Mapped to non-standard port to avoid conflict with Windows SSH)
+      - "2223:2223" # Telnet
+    volumes:
+      - ./cowrie-logs:/cowrie/cowrie-git/var/log/cowrie
+      - ./cowrie-var:/cowrie/cowrie-git/var/lib/cowrie
+    networks:
+      - honeynet
+    environment:
+      - TZ=Asia/Kolkata
+
+  # Dionaea: Malware Catching Honeypot
+  dionaea:
+    image: dinotools/dionaea:latest
+    container_name: dionaea_sensor
+    restart: always
+    ports:
+      - "2121:21"   # FTP (Mapped to 2121)
+      - "4242:42"   # WINS
+      - "1355:135"  # MSRPC
+      - "8443:443"  # HTTPS
+      - "4445:445"  # SMB (Avoids Windows port 445 conflict)
+      - "14333:1433" # MSSQL
+      - "3307:3306" # MySQL (Avoids local MySQL 3306 conflict)
+    volumes:
+      - ./dionaea-var:/opt/dionaea/var
+    networks:
+      - honeynet
+    environment:
+      - TZ=Asia/Kolkata
+
+networks:
+  honeynet:
+    driver: bridge

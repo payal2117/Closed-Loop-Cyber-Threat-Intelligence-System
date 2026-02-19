@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-dotenv
+motor
+pymongo
+dnspython
+requests
+paramiko
+# For simulation
+faker

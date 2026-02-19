@@ -1,11 +1,12 @@
 import React from 'react';
-import { LayoutDashboard, Globe, ShieldAlert, Activity, Database, Settings, Terminal } from 'lucide-react';
+import { LayoutDashboard, Globe, ShieldAlert, Activity, Database, Settings, Terminal, Bug } from 'lucide-react';
 
 const Sidebar = ({ activeTab, setActiveTab }) => {
     const menuItems = [
         { icon: LayoutDashboard, label: 'Overview' },
         { icon: Globe, label: 'Global Map' },
         { icon: ShieldAlert, label: 'Threat Feed' },
+        { icon: Bug, label: 'Sandbox' },
         { icon: Database, label: 'Intelligence' },
         { icon: Terminal, label: 'Honeypots' },
         { icon: Settings, label: 'System' },
@@ -31,8 +32,8 @@ const Sidebar = ({ activeTab, setActiveTab }) => {
                         key={index}
                         onClick={() => setActiveTab(item.label)}
                         className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 group ${activeTab === item.label
-                                ? 'bg-gradient-to-r from-cyber-800/90 to-cyber-800/40 text-cyber-accent border-l-2 border-cyber-accent shadow-[0_0_20px_rgba(34,211,238,0.15)] backdrop-blur-sm'
-                                : 'text-cyber-400 hover:bg-cyber-800/30 hover:text-cyber-200 hover:translate-x-1'
+                            ? 'bg-gradient-to-r from-cyber-800/90 to-cyber-800/40 text-cyber-accent border-l-2 border-cyber-accent shadow-[0_0_20px_rgba(34,211,238,0.15)] backdrop-blur-sm'
+                            : 'text-cyber-400 hover:bg-cyber-800/30 hover:text-cyber-200 hover:translate-x-1'
                             }`}
                     >
                         <item.icon size={20} className={activeTab === item.label ? 'text-cyber-accent' : 'group-hover:text-white'} />

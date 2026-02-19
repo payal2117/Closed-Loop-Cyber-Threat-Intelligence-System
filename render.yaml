@@ -1,0 +1,22 @@
+services:
+  # Backend Service (Python/FastAPI)
+  - type: web
+    name: cti-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.0
+      - key: MONGODB_URI
+        sync: false
+
+  # Frontend Service (React/Vite)
+  - type: static
+    name: cti-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: NODE_VERSION
+        value: 18.17.0

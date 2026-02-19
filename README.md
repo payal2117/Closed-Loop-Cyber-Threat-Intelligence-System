@@ -28,3 +28,19 @@ python simulation/attack_sim.py
 ## Prerequisites
 - **MongoDB Atlas** (Ensure your `.env` has `MONGO_URI` set correctly)
 - **Docker Desktop** (Should be running for container management)
+
+### 5. Real Sensor Deployment (Optional)
+To run the actual Cowrie/Dionaea honeypot containers instead of the simulation:
+
+**Start the Sensor:**
+```bash
+cd sensor
+docker-compose up -d
+```
+
+**Stop the Sensor:**
+```bash
+cd sensor
+docker-compose down
+```
+*Note: This requires Docker Desktop to be running.*

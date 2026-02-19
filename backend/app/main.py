@@ -1,7 +1,9 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 import os
 from dotenv import load_dotenv
+from .services.analyzer import analyze_file
+from .services.ai_engine import train_clustering_model, get_cluster_stats # NEW
 
 load_dotenv()
 
@@ -25,6 +27,24 @@ async def startup_db_client():
 @app.get("/")
 def read_root():
     return {"status": "active", "system": "Threat Intelligence Brain"}
+
+@app.post("/analyze")
+async def analyze_artifact(file: UploadFile = File(...)):
+    """Analyze an uploaded file for malware."""
+    content = await file.read()
+    report = await analyze_file(content, file.filename)
+    return report
+
+@app.post("/ai/train")
+async def train_ai():
+    """Trigger K-Means clustering training."""
+    result = await train_clustering_model()
+    return result
+
+@app.get("/ai/clusters")
+async def get_clusters():
+    """Get latest attack clusters."""
+    return get_cluster_stats()
 
 @app.get("/health")
 def health_check():

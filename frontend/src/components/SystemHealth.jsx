@@ -53,8 +53,8 @@ const SystemHealth = () => {
                 <p className="text-cyber-400 mb-6">Verify connectivity between dashboard, backend API, and MongoDB Atlas.</p>
 
                 <div className="space-y-4 text-left">
-                    <StatusRow label="Backend API (FastAPI)" status={health.api} icon={Server} />
-                    <StatusRow label="Database (MongoDB Atlas)" status={health.database} icon={Database} />
+                    <StatusRow label="Backend API" status={health.api} icon={Server} />
+                    <StatusRow label="Database" status={health.database} icon={Database} />
                     <StatusRow label="External Network" status="connected" icon={Wifi} />
                 </div>
             </div>

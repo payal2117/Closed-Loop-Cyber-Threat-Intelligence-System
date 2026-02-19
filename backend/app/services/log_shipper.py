@@ -56,6 +56,15 @@ async def ship_logs():
                     data["ingested_at"] = datetime.datetime.utcnow()
                     data["sensor_node"] = "local_docker_1"
                     
+                    # SIMULATED GEOIP FOR VISUALIZATION
+                    # In a real app, use GeoIP2 database here.
+                    import random
+                    data["geo"] = {
+                        "lat": random.uniform(-50, 60),
+                        "long": random.uniform(-100, 140),
+                        "country": "Unknown Region"
+                    }
+                    
                     # Insert
                     await collection.insert_one(data)
                     print(f" [>] Shipped Event: {data.get('eventid')} from {data.get('src_ip')}")

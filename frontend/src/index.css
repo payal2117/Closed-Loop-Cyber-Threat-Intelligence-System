@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-900 text-white min-h-screen font-sans;
+    background: radial-gradient(circle at 50% 0%, #1e293b 0%, #020617 70%);
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-cyber-800/40 backdrop-blur-md border border-cyber-700/50;
+  }
+
+  .glass-card {
+    @apply bg-cyber-800/30 backdrop-blur-lg border border-cyber-700/30 shadow-lg;
+  }
+
+  .bg-grid-pattern {
+    background-image: linear-gradient(to right, #1e293b 1px, transparent 1px),
+      linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  }
+}
+
+/* Custom Scrollbar for "Hacker" feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

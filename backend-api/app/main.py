@@ -18,7 +18,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-from backend.app.database import events_collection, test_connection
+from app.database import events_collection, test_connection
 
 @app.on_event("startup")
 async def startup_db_client():

@@ -1,0 +1,22 @@
+fastapi
+uvicorn
+python-dotenv
+motor
+pymongo
+dnspython
+requests
+paramiko
+# For simulation
+faker
+# For malware capture & object storage
+watchdog
+minio
+
+# For Sandbox Orchestrator
+docker
+
+# For AI Models & Clustering
+scikit-learn
+pandas
+numpy
+xgboost

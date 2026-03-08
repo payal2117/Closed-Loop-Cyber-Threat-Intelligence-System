@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  # MinIO Object Storage for Malware Samples
+  minio:
+    image: minio/minio:latest
+    container_name: cti_minio
+    environment:
+      MINIO_ROOT_USER: "admin"
+      MINIO_ROOT_PASSWORD: "SuperSecretPassword!"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ./minio-data:/data
+    command: server /data --console-address ":9001"
+    restart: always

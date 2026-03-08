@@ -78,5 +78,5 @@ async def ship_logs():
 
 if __name__ == "__main__":
     # We need to run this from the project root for the path to work correctly
-    # python -m backend.app.services.log_shipper
+    # python -m app.services.log_shipper
     asyncio.run(ship_logs())

@@ -3,7 +3,7 @@ import re
 import pefile
 import io
 import math
-from backend.app.services.ai_engine import predict_malware_family
+from app.services.ai_engine import predict_malware_family
 
 def calculate_entropy(data: bytes):
     """Calculate Shannon entropy of byte data."""

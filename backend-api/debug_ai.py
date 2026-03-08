@@ -6,13 +6,13 @@ import sys
 sys.path.append(os.getcwd())
 
 try:
-    from backend.app.services.ai_engine import train_clustering_model
+    from app.services.ai_engine import train_clustering_model
     print("[*] Import success")
 except Exception as e:
     print(f"[!] Import failed: {e}")
     sys.exit(1)
 
-from backend.app.database import test_connection
+from app.database import test_connection
 
 async def main():
     print("[*] Connecting to DB...")

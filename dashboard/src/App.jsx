@@ -8,6 +8,7 @@ import HoneypotStatus from './components/HoneypotStatus';
 import SystemHealth from './components/SystemHealth';
 import MalwareSandbox from './components/MalwareSandbox';
 import IntelligenceDashboard from './components/IntelligenceDashboard';
+import ThreatDashboard from './components/OpenSearch/ThreatDashboard';
 import { getStats } from './services/api';
 import { Shield, Users, Activity, Crosshair, Bell, BellOff } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
@@ -137,6 +138,8 @@ function App() {
         return <SystemHealth />;
       case 'Sandbox':
         return <MalwareSandbox />;
+      case 'Enterprise Analytics':
+        return <ThreatDashboard />;
       default:
         return <Placeholder title="Unknown Module" description="This module is not yet implemented." />;
     }

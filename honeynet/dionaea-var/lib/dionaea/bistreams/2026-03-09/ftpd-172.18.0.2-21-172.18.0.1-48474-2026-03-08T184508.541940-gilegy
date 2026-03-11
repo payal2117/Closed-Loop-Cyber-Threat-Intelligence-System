@@ -1,0 +1,9 @@
+stream = [('out', b'220 DiskStation FTP server ready.\x0d\x0a'),
+('in', b'USER root\x0d\x0a'),
+('out', b'331 Password required for root.\x0d\x0a'),
+('in', b'PASS 123456\x0d\x0a'),
+('out', b'230 User logged in, proceed\x0d\x0a'),
+('in', b'CWD /\x0d\x0a'),
+('out', b'250 Requested File Action Completed OK\x0d\x0a'),
+('in', b'QUIT\x0d\x0a'),
+('out', b'221 Goodbye.\x0d\x0a')]

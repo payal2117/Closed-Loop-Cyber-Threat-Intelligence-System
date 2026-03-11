@@ -1,9 +1,10 @@
 import React from 'react';
-import { LayoutDashboard, Globe, ShieldAlert, Activity, Database, Settings, Terminal, Bug } from 'lucide-react';
+import { LayoutDashboard, Globe, ShieldAlert, Activity, Database, Settings, Terminal, Bug, PieChart } from 'lucide-react';
 
 const Sidebar = ({ activeTab, setActiveTab }) => {
     const menuItems = [
         { icon: LayoutDashboard, label: 'Overview' },
+        { icon: PieChart, label: 'Enterprise Analytics' },
         { icon: Globe, label: 'Global Map' },
         { icon: ShieldAlert, label: 'Threat Feed' },
         { icon: Bug, label: 'Sandbox' },

@@ -18,3 +18,13 @@ export const getStats = async () => {
     return null;
   }
 };
+
+export const getTelemetry = async (queryPayload) => {
+  try {
+    const response = await api.post('/telemetry', queryPayload);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching OpenSearch telemetry:", error);
+    return null;
+  }
+};

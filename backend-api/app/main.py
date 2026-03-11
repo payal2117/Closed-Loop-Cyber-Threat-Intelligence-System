@@ -3,7 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 import os
 from dotenv import load_dotenv
 from .services.analyzer import analyze_file
-from .services.ai_engine import train_clustering_model, get_cluster_stats # NEW
+from .services.ai_engine import train_clustering_model, get_cluster_stats
+import aiohttp
+
+OPENSEARCH_URL = os.getenv("OPENSEARCH_URL", "http://localhost:9200")
 
 load_dotenv()
 
@@ -65,3 +68,18 @@ async def get_stats():
         "total_attacks_captured": count,
         "recent_logs": recent
     }
+
+@app.post("/telemetry")
+async def get_telemetry(query: dict):
+    """Secure proxy for Dashboard to query OpenSearch telemetry."""
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.post(
+                f"{OPENSEARCH_URL}/enterprise-telemetry/_search", 
+                json=query,
+                headers={"Content-Type": "application/json"}
+            ) as resp:
+                data = await resp.json()
+                return data
+    except Exception as e:
+        return {"error": "Failed to connect to OpenSearch Database", "details": str(e)}

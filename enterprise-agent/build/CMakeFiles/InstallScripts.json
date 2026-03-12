@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/VIT/Sem 6/Closed-Loop Cyber Threat Intelligence System/enterprise-agent/build/cmake_install.cmake",
+		"D:/VIT/Sem 6/Closed-Loop Cyber Threat Intelligence System/enterprise-agent/build/src/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -4,7 +4,7 @@ from app.services.ai_engine import train_malware_model, AI_MODEL
 
 try:
     from onnxmltools.convert import convert_xgboost
-    from onnxconverter_common.data_types import FloatTensorType
+    from onnxmltools.convert.common.data_types import FloatTensorType
     import onnxmltools
 except ImportError:
     print("[-] Missing ONNX libraries. Please run: pip install onnxmltools onnxconverter-common")

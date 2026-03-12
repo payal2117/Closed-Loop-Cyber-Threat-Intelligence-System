@@ -1,0 +1,10 @@
+^D:\VIT\SEM 6\CLOSED-LOOP CYBER THREAT INTELLIGENCE SYSTEM\ENTERPRISE-AGENT\BUILD\CMAKEFILES\B9B77D4E94BBAFF9D077A0E0B90F0B12\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SD:/VIT/Sem 6/Closed-Loop Cyber Threat Intelligence System/enterprise-agent" "-BD:/VIT/Sem 6/Closed-Loop Cyber Threat Intelligence System/enterprise-agent/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "D:/VIT/Sem 6/Closed-Loop Cyber Threat Intelligence System/enterprise-agent/build/EnterpriseThreatAgent.slnx"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

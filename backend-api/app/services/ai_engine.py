@@ -190,7 +190,7 @@ async def train_malware_model():
             use_label_encoder=False, 
             eval_metric='mlogloss'
         )
-        clf.fit(X, y)
+        clf.fit(X.values, y)
         
         AI_MODEL["classifier"] = clf
         AI_MODEL["encoder"] = label_encoder
@@ -224,10 +224,10 @@ def predict_malware_family(features):
         'has_registry': features.get('has_registry', 0)
     }])
     
-    prediction_encoded = clf.predict(input_vector)[0]
+    prediction_encoded = clf.predict(input_vector.values)[0]
     prediction = le.inverse_transform([prediction_encoded])[0]
     
-    probs = clf.predict_proba(input_vector)
+    probs = clf.predict_proba(input_vector.values)
     confidence = max(probs[0])
     
     return {
